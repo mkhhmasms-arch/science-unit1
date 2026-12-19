@@ -1,0 +1,2708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Science Prep 3 • Unit 1 Interactive Games Lab | Tabsit Educational</title>
+<style>
+  :root {
+    --navy: #14305A;
+    --navy-dark: #0D2240;
+    --navy-light: #1F457E;
+    --teal: #0D9488;
+    --teal-soft: #E6FFFA;
+    --blue: #2563EB;
+    --blue-soft: #EFF6FF;
+    --amber: #D97706;
+    --amber-soft: #FFFBEB;
+    --red: #DC2626;
+    --red-soft: #FEF2F2;
+    --green: #059669;
+    --green-soft: #ECFDF5;
+    --purple: #7C3AED;
+    --purple-soft: #F5F3FF;
+    --bg: #F3F6FB;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+    --text: #0F172A;
+    --muted: #475569;
+    --shadow: 0 4px 18px rgba(15, 34, 64, 0.08);
+    --shadow-lg: 0 10px 30px rgba(15, 34, 64, 0.14);
+    --radius: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .app-shell {
+    max-width: 960px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 32px;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(20, 48, 90, 0.96);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 2px 12px rgba(13, 34, 64, 0.18);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    background: transparent;
+    color: #fff;
+    padding: 0;
+    text-align: left;
+  }
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #14B8A6, #0284C7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+
+  .brand-title {
+    font-size: 0.98rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 0.72rem;
+    color: #CBD5E1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .score-pill {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  /* Main Container */
+  main {
+    padding: 16px;
+    flex: 1;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1D4E89 60%, #0D9488 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 22px 20px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    margin: 0 0 8px 0;
+    font-size: clamp(1.35rem, 4vw, 1.95rem);
+    line-height: 1.2;
+    font-weight: 800;
+  }
+
+  .hero p {
+    margin: 0;
+    color: #E2E8F0;
+    font-size: 0.92rem;
+    max-width: 640px;
+  }
+
+  .hero-meta {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .meta-chip {
+    background: rgba(255, 255, 255, 0.12);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #F8FAFC;
+  }
+
+  .rtl-text {
+    direction: rtl;
+    unicode-bidi: isolate;
+  }
+
+  /* Progress Strip */
+  .progress-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .progress-left {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .progress-title {
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: var(--navy);
+  }
+
+  .progress-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .progress-bar-wrap {
+    flex: 1;
+    min-width: 140px;
+    height: 10px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--blue));
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  /* Game Grid */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 14px;
+  }
+
+  .game-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .game-card:hover {
+    border-color: var(--teal);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  .game-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .game-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    flex-shrink: 0;
+  }
+
+  .game-status {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #F1F5F9;
+    color: var(--muted);
+  }
+
+  .game-status.done {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  .game-name {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0;
+  }
+
+  .game-ar-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  .game-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    margin: 0;
+    flex: 1;
+  }
+
+  .game-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  /* Active Game View */
+  .game-view {
+    display: none;
+  }
+
+  .game-view.active {
+    display: block;
+    animation: fadeIn 0.22s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .game-header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .game-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-back {
+    background: #F1F5F9;
+    color: var(--navy);
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .btn-back:hover {
+    background: #E2E8F0;
+  }
+
+  .round-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stat-badge {
+    background: var(--blue-soft);
+    color: var(--navy);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+
+  .stat-badge.amber {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .goal-box {
+    background: #F8FAFC;
+    border-left: 4px solid var(--teal);
+    padding: 10px 14px;
+    border-radius: 0 12px 12px 0;
+    font-size: 0.83rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .goal-box strong {
+    color: var(--navy);
+  }
+
+  /* Buttons */
+  .btn {
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 46px;
+  }
+
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--navy-light);
+  }
+
+  .btn-teal {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  .btn-teal:hover:not(:disabled) {
+    background: #0F766E;
+  }
+
+  .btn-outline {
+    background: #fff;
+    color: var(--navy);
+    border: 1.5px solid var(--border);
+  }
+
+  .btn-outline:hover:not(:disabled) {
+    border-color: var(--navy);
+    background: #F8FAFC;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  /* Feedback Box */
+  .feedback {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    border: 1.5px solid transparent;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .feedback.correct {
+    background: var(--green-soft);
+    border-color: #6EE7B7;
+    color: #065F46;
+  }
+
+  .feedback.wrong {
+    background: var(--red-soft);
+    border-color: #FCA5A5;
+    color: #991B1B;
+  }
+
+  .feedback-title {
+    font-weight: 800;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Summary Screen */
+  .summary-card {
+    text-align: center;
+    padding: 28px 18px;
+  }
+
+  .summary-emoji {
+    font-size: 3rem;
+    margin-bottom: 8px;
+  }
+
+  .summary-score {
+    font-size: 2.3rem;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 4px 0;
+  }
+
+  .summary-sub {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 18px;
+  }
+
+  /* GAME 1: Match & Discover */
+  .match-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .match-columns {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .match-col-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .match-item {
+    width: 100%;
+    text-align: left;
+    background: #F8FAFC;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--navy);
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .match-item.target {
+    font-weight: 600;
+    color: var(--text);
+    border-style: dashed;
+  }
+
+  .match-item.selected {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  }
+
+  .match-item.drag-over {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    transform: scale(1.01);
+  }
+
+  .match-item.matched {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: #065F46;
+    border-style: solid;
+    opacity: 0.88;
+  }
+
+  /* GAME 2: Complete the Equation */
+  .eq-stage {
+    background: linear-gradient(135deg, #F8FAFC, #EFF6FF);
+    border: 1.5px solid #CBD5E1;
+    border-radius: 18px;
+    padding: 20px 14px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .eq-type-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+
+  .eq-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: clamp(1.15rem, 3.8vw, 1.55rem);
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .coeff-slot {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 2.5px dashed var(--blue);
+    background: #fff;
+    color: var(--blue);
+    font-size: 1.2rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .coeff-slot.active {
+    border-style: solid;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+    background: var(--blue-soft);
+  }
+
+  .coeff-slot.filled {
+    border-style: solid;
+    border-color: var(--navy);
+    color: var(--navy);
+  }
+
+  .coeff-slot.correct {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  .coeff-slot.wrong {
+    border-color: var(--red);
+    background: var(--red-soft);
+    color: var(--red);
+  }
+
+  .coeff-palette {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .num-tile {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 800;
+    box-shadow: 0 3px 10px rgba(20, 48, 90, 0.2);
+  }
+
+  .num-tile:hover {
+    background: var(--teal);
+  }
+
+  .eq-tip {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* GAME 3: Science Maze */
+  .maze-map {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin-bottom: 18px;
+    padding: 12px 10px;
+    background: #F8FAFC;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow-x: auto;
+  }
+
+  .maze-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 48px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .maze-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #E2E8F0;
+    color: var(--muted);
+    font-weight: 800;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+
+  .maze-node.current .maze-circle {
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25);
+  }
+
+  .maze-node.cleared .maze-circle {
+    background: var(--green);
+    color: #fff;
+  }
+
+  .maze-label {
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .maze-connector {
+    flex: 1;
+    height: 4px;
+    background: #CBD5E1;
+    border-radius: 99px;
+    min-width: 12px;
+    margin-bottom: 18px;
+  }
+
+  .maze-connector.done {
+    background: var(--green);
+  }
+
+  /* Option Cards (Shared by Maze & Quick Challenge) */
+  .q-prompt {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 14px 0;
+  }
+
+  .options-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    background: #F8FAFC;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 15px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+  }
+
+  .option-key {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #E2E8F0;
+    color: var(--navy);
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .option-btn.correct {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: #065F46;
+  }
+
+  .option-btn.correct .option-key {
+    background: var(--green);
+    color: #fff;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--red);
+    background: var(--red-soft);
+    color: #991B1B;
+  }
+
+  .option-btn.wrong .option-key {
+    background: var(--red);
+    color: #fff;
+  }
+
+  /* GAME 4: Lab Escape */
+  .lock-progress {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .lock-pill {
+    flex: 1;
+    min-width: 68px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: #F1F5F9;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+    text-align: center;
+    border: 1.5px solid var(--border);
+  }
+
+  .lock-pill.active {
+    background: var(--amber-soft);
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  .lock-pill.unlocked {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .vault-box {
+    background: linear-gradient(145deg, #0F2744, #1E3A5F);
+    color: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .vault-icon {
+    font-size: 2.3rem;
+    margin-bottom: 6px;
+  }
+
+  .vault-clue {
+    font-size: 0.9rem;
+    color: #E2E8F0;
+    margin: 6px 0 18px 0;
+  }
+
+  .dials-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .dial {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1.5px solid rgba(255, 255, 255, 0.24);
+    border-radius: 16px;
+    padding: 10px 12px;
+    min-width: 82px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dial-label {
+    font-size: 0.7rem;
+    color: #CBD5E1;
+    font-weight: 700;
+  }
+
+  .dial-btn {
+    width: 44px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.95rem;
+  }
+
+  .dial-val {
+    font-size: 1.35rem;
+    font-weight: 900;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FDE68A;
+  }
+
+  /* GAME 5: Quick Challenge Timer */
+  .timer-wrap {
+    margin-bottom: 14px;
+  }
+
+  .timer-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .timer-bar {
+    height: 10px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .timer-fill {
+    height: 100%;
+    background: var(--teal);
+    transition: width 0.25s linear, background-color 0.25s ease;
+  }
+
+  .timer-fill.warn {
+    background: var(--amber);
+  }
+
+  .timer-fill.danger {
+    background: var(--red);
+  }
+
+  /* GAME 6: Build a Reaction */
+  .build-zones {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 10px;
+    align-items: stretch;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 600px) {
+    .build-zones {
+      grid-template-columns: 1fr;
+    }
+    .build-arrow {
+      transform: rotate(90deg);
+      margin: -2px auto;
+    }
+  }
+
+  .zone-box {
+    background: #F8FAFC;
+    border: 2px dashed #94A3B8;
+    border-radius: 16px;
+    padding: 12px;
+    min-height: 108px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .zone-box.active-zone {
+    border-color: var(--teal);
+    border-style: solid;
+    background: var(--teal-soft);
+  }
+
+  .zone-title {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .zone-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .build-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--navy);
+  }
+
+  .chem-chip {
+    background: #fff;
+    border: 2px solid var(--navy);
+    color: var(--navy);
+    border-radius: 12px;
+    padding: 9px 14px;
+    font-size: 0.96rem;
+    font-weight: 800;
+    min-height: 42px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  }
+
+  .chem-chip.placed {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  .chem-chip.placed:hover {
+    background: var(--red);
+    border-color: var(--red);
+  }
+
+  .chip-bank {
+    background: #EFF6FF;
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    border: 1px solid #BFDBFE;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 34, 64, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: #fff;
+    border-radius: 20px;
+    max-width: 560px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 22px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .modal-head h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--navy);
+  }
+
+  .pipeline-list {
+    display: grid;
+    gap: 10px;
+    direction: rtl;
+    text-align: right;
+  }
+
+  .pipeline-step {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--teal);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.86rem;
+  }
+
+  .pipeline-step strong {
+    color: var(--navy);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 16px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <button class="brand" id="homeBtn" type="button" aria-label="Return to games menu">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 3h6"></path>
+          <path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"></path>
+          <path d="M7.5 15h9"></path>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">Science Prep 3 • Unit 1 Lab</div>
+        <div class="brand-sub">Tabsit Educational • Miss Maryam Khaled</div>
+      </div>
+    </button>
+
+    <div class="topbar-actions">
+      <div class="score-pill" id="globalScorePill" title="Total Score">
+        <span>⭐</span> <span id="globalScore">0</span>
+      </div>
+      <button class="icon-btn" id="pipelineBtn" type="button" title="خط سير الإنتاج" aria-label="Production pipeline">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+      </button>
+      <button class="icon-btn" id="muteBtn" type="button" title="Toggle sound" aria-label="Toggle sound">
+        <svg id="muteIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HUB VIEW -->
+    <section id="hubView">
+      <div class="hero">
+        <div class="hero-badge">🧪 Unit 1 • Chemical Reactions, Combustion &amp; Smoking Hazards</div>
+        <h1>Interactive Science Games Lab</h1>
+        <p>Learn, understand, and practise all 3 lessons through 6 mobile-friendly games with instant feedback, explanations, and live scoring — <strong class="rtl-text">بدون تسجيل حساب أو تثبيت تطبيق</strong>.</p>
+        <div class="hero-meta">
+          <span class="meta-chip">Third Preparatory • First Term</span>
+          <span class="meta-chip">6 Interactive Games</span>
+          <span class="meta-chip">Instant Explanations</span>
+          <span class="meta-chip">Offline Ready</span>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-left">
+          <div class="progress-title">Your Lab Progress • <span id="completedCount">0</span>/6 Games Completed</div>
+          <div class="progress-sub">Source: Unit 1 Academic Booklet (2026/2027 Ministry-aligned)</div>
+        </div>
+        <div class="progress-bar-wrap" aria-hidden="true">
+          <div class="progress-bar-fill" id="overallProgressFill" style="width: 0%"></div>
+        </div>
+        <button class="btn btn-outline" id="resetAllBtn" type="button" style="min-height:38px; padding:6px 12px; font-size:0.8rem;">Reset All</button>
+      </div>
+
+      <div class="games-grid" id="gamesGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- GAME VIEW -->
+    <section id="gameView" class="game-view">
+      <div class="game-header">
+        <div class="game-header-left">
+          <button class="btn-back" id="backToHubBtn" type="button">← Games</button>
+          <div>
+            <div id="activeGameTitle" style="font-weight:800; color:var(--navy); font-size:0.98rem;"></div>
+            <div id="activeGameAr" class="rtl-text" style="font-size:0.75rem; color:var(--teal); font-weight:700;"></div>
+          </div>
+        </div>
+        <div class="round-stats">
+          <div class="stat-badge" id="roundProgressBadge">Step 1/1</div>
+          <div class="stat-badge amber" id="roundScoreBadge">Round: 0 pts</div>
+        </div>
+      </div>
+
+      <div class="panel" id="gameContainer"></div>
+    </section>
+  </main>
+
+  <footer>
+    Science Prep 3 • Unit 1 • Prepared by Miss Maryam Khaled • Tabsit Educational
+  </footer>
+</div>
+
+<!-- Production Pipeline Modal -->
+<div class="modal-backdrop" id="pipelineModal" role="dialog" aria-modal="true" aria-labelledby="pipelineTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="pipelineTitle" class="rtl-text">خط سير الإنتاج — Production Pipeline</h2>
+      <button class="btn-back" id="closePipelineBtn" type="button">✕</button>
+    </div>
+    <div class="pipeline-list">
+      <div class="pipeline-step">
+        <strong>1. استخراج المحتوى العلمي</strong>
+        المرجع الوحيد هو المذكرة الأكاديمية المرفقة للوحدة الأولى (Unit 1 • Science Prep 3 • English Edition، ص 1–18).
+      </div>
+      <div class="pipeline-step">
+        <strong>2. تحديد الهدف التعليمي</strong>
+        تم تحديد هدف تعليمي واضح لكل لعبة (التصنيف، وزن المعادلات، سلسلة النشاط الكيميائي، الأكسدة والاختزال، مثلث الحريق، وأضرار التدخين).
+      </div>
+      <div class="pipeline-step">
+        <strong>3. كتابة التحدي</strong>
+        إعداد الأسئلة والاختيارات والأقفال والتفاعلات مع الإجابة النموذجية وتفسير علمي فوري لكل محاولة.
+      </div>
+      <div class="pipeline-step">
+        <strong>4. المراجعة العلمية</strong>
+        مطابقة جميع المعادلات والمصطلحات ونتائج الكشف مع نموذج الإجابة المعتمد داخل المذكرة (ص 16–18).
+      </div>
+      <div class="pipeline-step">
+        <strong>5. التصميم البصري</strong>
+        بطاقات واضحة متجاوبة مع شاشات الهواتف، ألوان تعليمية متناسقة مع هوية المذكرة، ورموز وأيقونات توضيحية بدون تشتيت.
+      </div>
+      <div class="pipeline-step">
+        <strong>6. التطوير الرقمي</strong>
+        ملف واحد ذاتي التشغيل يعمل على الهاتف مباشرة دون تثبيت تطبيق ودون إنشاء حساب، مع حفظ النقاط وإمكانية إعادة المحاولة.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* =========================================================
+     AUDIO ENGINE (Synthesized Web Audio API, no external files)
+     ========================================================= */
+  let audioCtx = null;
+  let muted = false;
+
+  function ensureAudio() {
+    if (muted) return null;
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function playTone(freq, duration, type = 'sine', delay = 0, vol = 0.08) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function sfxCorrect() {
+    playTone(523.25, 0.14, 'triangle', 0, 0.09);
+    playTone(659.25, 0.18, 'triangle', 0.09, 0.09);
+    playTone(783.99, 0.24, 'triangle', 0.18, 0.08);
+  }
+
+  function sfxWrong() {
+    playTone(220, 0.18, 'sawtooth', 0, 0.06);
+    playTone(175, 0.24, 'sawtooth', 0.12, 0.05);
+  }
+
+  function sfxClick() {
+    playTone(440, 0.06, 'sine', 0, 0.05);
+  }
+
+  function sfxVictory() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      playTone(f, 0.26, 'triangle', i * 0.1, 0.09);
+    });
+  }
+
+  /* =========================================================
+     GAME CATALOG & SCIENTIFIC DATA (From Unit 1 PDF Booklet)
+     ========================================================= */
+  const GAMES = [
+    {
+      id: 'match',
+      title: 'Match & Discover',
+      ar: 'سحب وإفلات',
+      icon: '🧲',
+      bg: '#E6FFFA',
+      goal: 'Match reaction patterns, gas tests, and tobacco hazards to their exact scientific descriptions.',
+      desc: 'Drag & drop (or tap on mobile) to pair Unit 1 terms with their evidence and meanings.',
+      maxPts: 110
+    },
+    {
+      id: 'equation',
+      title: 'Complete the Equation',
+      ar: 'اختيار وتركيب',
+      icon: '⚖️',
+      bg: '#EFF6FF',
+      goal: 'Balance all 8 official Unit 1 equations by changing coefficients only — never subscripts.',
+      desc: 'Tap each blank coefficient box and choose the right numbers to balance the atoms.',
+      maxPts: 120
+    },
+    {
+      id: 'maze',
+      title: 'Science Maze',
+      ar: 'التنقل بين المحطات',
+      icon: '🧭',
+      bg: '#F5F3FF',
+      goal: 'Apply evidence, reactivity series, redox, fire triangle, acid rain, and emphysema concepts across 6 stations.',
+      desc: 'Advance through 6 lab checkpoints to escape the Unit 1 Science Maze.',
+      maxPts: 90
+    },
+    {
+      id: 'escape',
+      title: 'Lab Escape',
+      ar: 'فتح أقفال برموز',
+      icon: '🔐',
+      bg: '#FFFBEB',
+      goal: 'Crack 4 lab locks using balanced coefficients, gas tests, redox clues, and the reactivity series.',
+      desc: 'Dial the correct numbers, symbols, and letters to spring open every lock.',
+      maxPts: 100
+    },
+    {
+      id: 'quick',
+      title: 'Quick Challenge',
+      ar: 'أسئلة محددة بزمن',
+      icon: '⚡',
+      bg: '#FEF2F2',
+      goal: 'Recall key facts from Unit 1 accurately within 15 seconds per question.',
+      desc: '10 timed exam-style questions directly from the Unit 1 Practice Bank.',
+      maxPts: 150
+    },
+    {
+      id: 'build',
+      title: 'Build a Reaction',
+      ar: 'ترتيب المواد والنواتج',
+      icon: '🧬',
+      bg: '#ECFDF5',
+      goal: 'Identify reactants and products before classifying a chemical reaction.',
+      desc: 'Place the correct chemical species on each side of the reaction arrow.',
+      maxPts: 100
+    }
+  ];
+
+  // Game 1: Match & Discover
+  const MATCH_ROUNDS = [
+    {
+      name: 'Round 1: Reaction Types & Patterns (p.3–5, p.12)',
+      pairs: [
+        { id: 'c1', term: 'Combination', def: 'A + B → AB (Reactants form one product)', exp: 'Direct combination joins two or more substances into one compound (A + B → AB).' },
+        { id: 'c2', term: 'Decomposition', def: 'AB → A + B (One compound breaks down)', exp: 'Decomposition breaks one compound into two or more simpler substances using heat or light.' },
+        { id: 'c3', term: 'Single replacement', def: 'A + BC → AC + B (One element replaces another)', exp: 'A more reactive element replaces a less reactive element in a compound.' },
+        { id: 'c4', term: 'Double replacement', def: 'AB + CD → AD + CB (Ions exchange partners)', exp: 'Two ionic compounds exchange ions to form two new compounds.' },
+        { id: 'c5', term: 'Neutralization', def: 'H⁺ + OH⁻ → H₂O (Acid + alkali → salt + water)', exp: 'Neutralization occurs when an acid reacts with an alkali (base) to produce salt and water.' }
+      ]
+    },
+    {
+      name: 'Round 2: Identifying Products & Tobacco Substances (p.7, 9, 12)',
+      pairs: [
+        { id: 'p1', term: 'Oxygen (O₂)', def: 'Relights a glowing splint', exp: 'Oxygen supports combustion and relights a glowing splint (e.g., from 2HgO → 2Hg + O₂).' },
+        { id: 'p2', term: 'Hydrogen (H₂)', def: 'Burns with a characteristic "pop" sound', exp: 'Hydrogen gas is released when a reactive metal reacts with dilute acid (e.g., Mg + 2HCl).' },
+        { id: 'p3', term: 'Carbon dioxide (CO₂)', def: 'Turns clear limewater milky', exp: 'CO₂ is identified because it turns clear limewater milky; it is a greenhouse gas.' },
+        { id: 'p4', term: 'Water vapour (H₂O)', def: 'Turns white anhydrous copper sulphate blue', exp: 'Water condenses on a cool surface and changes anhydrous copper sulphate from white to blue.' },
+        { id: 'p5', term: 'Tar', def: 'Sticky mixture in smoke that damages lung tissues', exp: 'Tar deposits in the respiratory tract and damages lung tissues over time.' },
+        { id: 'p6', term: 'Carbon monoxide (CO)', def: 'Colourless, odourless gas that reduces O₂ transport', exp: 'CO binds strongly to haemoglobin, reducing the blood’s oxygen-carrying capacity.' }
+      ]
+    }
+  ];
+
+  // Game 2: Complete the Equation (Section D, p.15 & Answer Key p.17)
+  const EQUATIONS = [
+    {
+      label: 'Direct Combination • Magnesium + Oxygen',
+      terms: ['Mg', 'O₂', 'MgO'],
+      arrowAfter: 1,
+      coeffs: [2, 1, 2],
+      check: 'Mg: 2 = 2, O: 2 = 2',
+      exp: '2Mg + O₂ → 2MgO. Produces a bright white light and white magnesium oxide.'
+    },
+    {
+      label: 'Direct Combination • Iron + Oxygen',
+      terms: ['Fe', 'O₂', 'Fe₃O₄'],
+      arrowAfter: 1,
+      coeffs: [3, 2, 1],
+      check: 'Fe: 3 = 3, O: 4 = 4',
+      exp: '3Fe + 2O₂ → Fe₃O₄. Heated steel wool may glow as iron oxide forms.'
+    },
+    {
+      label: 'Single Replacement • Metal + Dilute Acid',
+      terms: ['Mg', 'HCl', 'MgCl₂', 'H₂'],
+      arrowAfter: 1,
+      coeffs: [1, 2, 1, 1],
+      check: 'Mg: 1 = 1, H: 2 = 2, Cl: 2 = 2',
+      exp: 'Mg + 2HCl → MgCl₂ + H₂. Magnesium is above hydrogen, releasing H₂ gas ("pop" test).'
+    },
+    {
+      label: 'Single Replacement • Metal + Salt Solution',
+      terms: ['Zn', 'CuSO₄', 'ZnSO₄', 'Cu'],
+      arrowAfter: 1,
+      coeffs: [1, 1, 1, 1],
+      check: 'Zn: 1 = 1, Cu: 1 = 1, SO₄: 1 = 1',
+      exp: 'Zn + CuSO₄ → ZnSO₄ + Cu. Already balanced with 1s! Blue solution fades and copper deposits.'
+    },
+    {
+      label: 'Complete Combustion of Methane',
+      terms: ['CH₄', 'O₂', 'CO₂', 'H₂O'],
+      arrowAfter: 1,
+      coeffs: [1, 2, 1, 2],
+      check: 'C: 1 = 1, H: 4 = 4, O: 4 = 4',
+      exp: 'CH₄ + 2O₂ → CO₂ + 2H₂O. Sufficient oxygen produces CO₂, water vapour, and heat.'
+    },
+    {
+      label: 'Incomplete Combustion of Methane',
+      terms: ['CH₄', 'O₂', 'CO', 'H₂O'],
+      arrowAfter: 1,
+      coeffs: [2, 3, 2, 4],
+      check: 'C: 2 = 2, H: 8 = 8, O: 6 = 6',
+      exp: '2CH₄ + 3O₂ → 2CO + 4H₂O. Limited oxygen produces toxic carbon monoxide (CO) and water.'
+    },
+    {
+      label: 'Acid + Carbonate Reaction',
+      terms: ['Na₂CO₃', 'HCl', 'NaCl', 'H₂O', 'CO₂'],
+      arrowAfter: 1,
+      coeffs: [1, 2, 2, 1, 1],
+      check: 'Na: 2 = 2, C: 1 = 1, O: 3 = 3, H: 2 = 2, Cl: 2 = 2',
+      exp: 'Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂. Releases CO₂ gas which turns limewater milky.'
+    },
+    {
+      label: 'Precipitation • Hard-Water Treatment',
+      terms: ['CaCl₂', 'Na₂CO₃', 'CaCO₃', 'NaCl'],
+      arrowAfter: 1,
+      coeffs: [1, 1, 1, 2],
+      check: 'Ca: 1 = 1, Cl: 2 = 2, Na: 2 = 2, CO₃: 1 = 1',
+      exp: 'CaCl₂ + Na₂CO₃ → CaCO₃↓ + 2NaCl. Forms insoluble CaCO₃ precipitate to remove dissolved calcium.'
+    }
+  ];
+
+  // Game 3: Science Maze (6 Stations)
+  const MAZE_STATIONS = [
+    {
+      name: 'Evidence',
+      q: 'Bubbles appear when two substances are mixed in a beaker. Which evidence of a chemical reaction is observed?',
+      options: ['Gas formation', 'Precipitate formation', 'Colour change only', 'No chemical change'],
+      correct: 0,
+      exp: 'Bubbles indicate gas formation, a key observable evidence of a chemical reaction (p.3).'
+    },
+    {
+      name: 'Reactivity',
+      q: 'Copper (Cu) is placed in dilute hydrochloric acid (HCl). What happens?',
+      options: ['Vigorous bubbling occurs', 'No reaction occurs', 'White precipitate forms', 'Blue light is emitted'],
+      correct: 1,
+      exp: 'Copper is below hydrogen in the chemical reactivity series, so it cannot replace H from dilute HCl (p.4).'
+    },
+    {
+      name: 'Redox',
+      q: 'In Mg + 2HCl → MgCl₂ + H₂ (where Mg → Mg²⁺ + 2e⁻), which substance is the reducing agent?',
+      options: ['Hydrogen ions (H⁺)', 'Chloride ions (Cl⁻)', 'Magnesium (Mg)', 'Water (H₂O)'],
+      correct: 2,
+      exp: 'Magnesium donates electrons and is oxidized, so it is the reducing agent. H⁺ accepts electrons and is the oxidizing agent (p.5).'
+    },
+    {
+      name: 'Fire Δ',
+      q: 'A fire needs three conditions to continue burning. Which item is NOT part of the fire triangle?',
+      options: ['Heat', 'Fuel', 'Oxygen', 'Carbon dioxide'],
+      correct: 3,
+      exp: 'The fire triangle consists of Heat, Fuel, and Oxygen. Carbon dioxide does not support combustion (p.6–7).'
+    },
+    {
+      name: 'Acid Rain',
+      q: 'Which two gases react with oxygen and water in the atmosphere to form acid rain?',
+      options: ['Oxygen and nitrogen', 'Sulphur dioxide and nitrogen oxides', 'Carbon dioxide and water vapour', 'Hydrogen and helium'],
+      correct: 1,
+      exp: 'SO₂ and NOₓ react with oxygen and water in the atmosphere, forming acids that harm plants, aquatic life, and buildings (p.8).'
+    },
+    {
+      name: 'Alveoli',
+      q: 'How does emphysema make breathing difficult?',
+      options: [
+        'It increases lung elasticity',
+        'It damages walls between alveoli, reducing surface area for gas exchange',
+        'It adds extra oxygen to the blood',
+        'It turns CO₂ into oxygen'
+      ],
+      correct: 1,
+      exp: 'In emphysema, walls between alveoli are damaged and air spaces merge, reducing elasticity and gas-exchange surface area (p.9, 17).'
+    }
+  ];
+
+  // Game 4: Lab Escape (4 Locks)
+  const ESCAPE_LOCKS = [
+    {
+      title: 'Lock 1 • Equation Vault',
+      clue: 'Enter the 3 balanced coefficients for Magnesium + Oxygen in order:\n[?] Mg + [?] O₂ → [?] MgO',
+      dials: [
+        { label: 'Mg', options: ['1', '2', '3', '4'], init: 0 },
+        { label: 'O₂', options: ['1', '2', '3', '4'], init: 1 },
+        { label: 'MgO', options: ['1', '2', '3', '4'], init: 0 }
+      ],
+      answer: ['2', '1', '2'],
+      exp: 'Unlocked! 2Mg + O₂ → 2MgO has 2 Mg atoms and 2 O atoms on both sides.'
+    },
+    {
+      title: 'Lock 2 • Gas Test Panel',
+      clue: 'Dial the matching gas for each test clue:\n(A) Relights glowing splint • (B) "Pop" sound • (C) Turns limewater milky',
+      dials: [
+        { label: 'Clue A', options: ['H₂', 'O₂', 'CO₂', 'CO'], init: 0 },
+        { label: 'Clue B', options: ['H₂', 'O₂', 'CO₂', 'CO'], init: 2 },
+        { label: 'Clue C', options: ['H₂', 'O₂', 'CO₂', 'CO'], init: 3 }
+      ],
+      answer: ['O₂', 'H₂', 'CO₂'],
+      exp: 'Unlocked! O₂ relights a glowing splint, H₂ burns with a "pop", and CO₂ turns limewater milky (p.12).'
+    },
+    {
+      title: 'Lock 3 • Redox Cipher',
+      clue: 'Dial the 3-letter memory clue from the booklet that means:\n"Oxidation Is Loss (of electrons)"',
+      dials: [
+        { label: '1st', options: ['O', 'R', 'G', 'I'], init: 1 },
+        { label: '2nd', options: ['A', 'I', 'E', 'O'], init: 0 },
+        { label: '3rd', options: ['G', 'L', 'S', 'N'], init: 0 }
+      ],
+      answer: ['O', 'I', 'L'],
+      exp: 'Unlocked! OIL stands for Oxidation Is Loss (of electrons), while RIG stands for Reduction Is Gain (p.5).'
+    },
+    {
+      title: 'Lock 4 • Reactivity Order',
+      clue: 'Zn, Fe, and Cu are placed in dilute HCl. Order them from FASTEST bubbles to NO reaction (p.15, 17).',
+      dials: [
+        { label: 'Fastest', options: ['Cu', 'Fe', 'Zn'], init: 0 },
+        { label: 'Slower', options: ['Cu', 'Fe', 'Zn'], init: 0 },
+        { label: 'None', options: ['Cu', 'Fe', 'Zn'], init: 2 }
+      ],
+      answer: ['Zn', 'Fe', 'Cu'],
+      exp: 'Lab Escaped! Zn is above Fe in the reactivity series, and Cu is below hydrogen so it shows no reaction.'
+    }
+  ];
+
+  // Game 5: Quick Challenge (Section A, p.13–14 & Answer Key p.16)
+  const QUICK_QUESTIONS = [
+    { q: 'The reaction 2Mg + O₂ → 2MgO is:', options: ['decomposition', 'combination', 'neutralization', 'double replacement'], correct: 1, exp: 'Two substances (Mg and O₂) combine to form one product (MgO): A + B → AB.' },
+    { q: 'Which gas turns limewater milky?', options: ['H₂', 'O₂', 'CO₂', 'CO'], correct: 2, exp: 'Carbon dioxide (CO₂) turns clear limewater milky.' },
+    { q: 'A metal displaces another metal from its salt solution when it is:', options: ['less reactive', 'more reactive', 'a non-metal', 'below it in the series'], correct: 1, exp: 'A metal higher (more reactive) in the reactivity series replaces a metal below it.' },
+    { q: 'Oxidation is:', options: ['gain of electrons', 'loss of electrons', 'gain of water', 'loss of oxygen only'], correct: 1, exp: 'OIL: Oxidation Is Loss of electrons.' },
+    { q: 'Neutralization produces:', options: ['acid and oxygen', 'salt and water', 'metal and hydrogen', 'carbon and water'], correct: 1, exp: 'Acid + alkali → salt + water (e.g., HCl + NaOH → NaCl + H₂O).' },
+    { q: 'Complete combustion of methane produces:', options: ['CO and H₂O', 'C and H₂O', 'CO₂ and H₂O', 'SO₂ and H₂O'], correct: 2, exp: 'With sufficient oxygen: CH₄ + 2O₂ → CO₂ + 2H₂O + heat.' },
+    { q: 'Incomplete combustion may produce:', options: ['CO', 'oxygen only', 'nitrogen', 'sodium chloride'], correct: 0, exp: 'Limited oxygen produces carbon monoxide (CO) or soot (C), plus water.' },
+    { q: 'Which is NOT part of the fire triangle?', options: ['fuel', 'oxygen', 'heat', 'carbon dioxide'], correct: 3, exp: 'The fire triangle requires heat, fuel, and oxygen.' },
+    { q: 'The substance mainly responsible for nicotine dependence is:', options: ['tar', 'nicotine', 'oxygen', 'water'], correct: 1, exp: 'Nicotine is addictive; it affects the nervous system and can increase heart rate and blood pressure.' },
+    { q: 'Which gas reduces the oxygen-carrying capacity of blood?', options: ['CO₂', 'CO', 'N₂', 'O₂'], correct: 1, exp: 'Carbon monoxide (CO) binds strongly to haemoglobin, reducing oxygen transport.' }
+  ];
+
+  // Game 6: Build a Reaction
+  const BUILD_REACTIONS = [
+    {
+      title: '1. Magnesium Combustion',
+      hint: 'Direct combination of magnesium metal and oxygen gas.',
+      reactants: ['2Mg', 'O₂'],
+      products: ['2MgO'],
+      distractors: ['CO₂', 'H₂'],
+      exp: '2Mg + O₂ → 2MgO. Observation: Bright white light; white magnesium oxide forms.'
+    },
+    {
+      title: '2. Neutralization Reaction',
+      hint: 'Hydrochloric acid reacts with sodium hydroxide.',
+      reactants: ['HCl', 'NaOH'],
+      products: ['NaCl', 'H₂O'],
+      distractors: ['O₂'],
+      exp: 'HCl + NaOH → NaCl + H₂O. Acid + alkali forms a salt and water (net ionic: H⁺ + OH⁻ → H₂O).'
+    },
+    {
+      title: '3. Copper Displacement',
+      hint: 'Zinc is more reactive than copper in copper sulphate solution.',
+      reactants: ['Zn', 'CuSO₄'],
+      products: ['ZnSO₄', 'Cu'],
+      distractors: ['H₂'],
+      exp: 'Zn + CuSO₄ → ZnSO₄ + Cu. The blue solution fades and reddish-brown copper is deposited.'
+    },
+    {
+      title: '4. Thermal Decomposition of Calcium Carbonate',
+      hint: 'One compound breaks down with heat into two simpler compounds.',
+      reactants: ['CaCO₃'],
+      products: ['CaO', 'CO₂'],
+      distractors: ['H₂O', 'O₂'],
+      exp: 'CaCO₃ → CaO + CO₂. Evidence: Released CO₂ turns clear limewater milky.'
+    },
+    {
+      title: '5. Complete Combustion of Methane',
+      hint: 'Methane burns in a sufficient supply of oxygen.',
+      reactants: ['CH₄', '2O₂'],
+      products: ['CO₂', '2H₂O'],
+      distractors: ['CO'],
+      exp: 'CH₄ + 2O₂ → CO₂ + 2H₂O + heat. Complete combustion produces carbon dioxide and water vapour.'
+    }
+  ];
+
+  /* =========================================================
+     PERSISTED STATE (try/catch safe for sandboxed browsers)
+     ========================================================= */
+  const STORAGE_KEY = 'tabsit_u1_science_state_v1';
+  let state = {
+    completed: {}, // { gameId: bestScore }
+    totalScore: 0
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state.completed = parsed.completed || {};
+          recalcGlobalScore();
+        }
+      }
+    } catch (e) {
+      // Ignore storage errors
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // Ignore storage errors
+    }
+  }
+
+  function recalcGlobalScore() {
+    state.totalScore = Object.values(state.completed).reduce((sum, v) => sum + (Number(v) || 0), 0);
+  }
+
+  function markGameCompleted(gameId, score) {
+    const prev = state.completed[gameId] || 0;
+    state.completed[gameId] = Math.max(prev, score);
+    recalcGlobalScore();
+    saveState();
+    updateTopbar();
+  }
+
+  /* =========================================================
+     UI SHELL & NAVIGATION
+     ========================================================= */
+  let currentGame = null;
+  let quickTimer = null;
+
+  const hubView = document.getElementById('hubView');
+  const gameView = document.getElementById('gameView');
+  const gamesGrid = document.getElementById('gamesGrid');
+  const gameContainer = document.getElementById('gameContainer');
+  const globalScoreEl = document.getElementById('globalScore');
+  const completedCountEl = document.getElementById('completedCount');
+  const overallProgressFill = document.getElementById('overallProgressFill');
+  const activeGameTitle = document.getElementById('activeGameTitle');
+  const activeGameAr = document.getElementById('activeGameAr');
+  const roundProgressBadge = document.getElementById('roundProgressBadge');
+  const roundScoreBadge = document.getElementById('roundScoreBadge');
+
+  function clearTimers() {
+    if (quickTimer) {
+      clearInterval(quickTimer);
+      quickTimer = null;
+    }
+  }
+
+  function updateTopbar() {
+    globalScoreEl.textContent = String(state.totalScore);
+    const doneCount = Object.keys(state.completed).length;
+    completedCountEl.textContent = String(doneCount);
+    overallProgressFill.style.width = `${Math.round((doneCount / GAMES.length) * 100)}%`;
+  }
+
+  function renderHub() {
+    clearTimers();
+    currentGame = null;
+    hubView.style.display = 'block';
+    gameView.classList.remove('active');
+    updateTopbar();
+
+    gamesGrid.innerHTML = GAMES.map(g => {
+      const best = state.completed[g.id];
+      const isDone = best !== undefined;
+      return `
+        <button class="game-card" type="button" data-open-game="${g.id}">
+          <div class="game-card-top">
+            <div class="game-icon" style="background:${g.bg}">${g.icon}</div>
+            <span class="game-status ${isDone ? 'done' : ''}">${isDone ? `✓ Best: ${best} pts` : 'Ready'}</span>
+          </div>
+          <div>
+            <h2 class="game-name">${g.title}</h2>
+            <div class="game-ar-tag rtl-text">${g.ar}</div>
+          </div>
+          <p class="game-desc">${g.desc}</p>
+          <div class="game-footer">
+            <span>Max ${g.maxPts} pts</span>
+            <span style="color:var(--teal);">Play Now →</span>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    gamesGrid.querySelectorAll('[data-open-game]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxClick();
+        openGame(btn.getAttribute('data-open-game'));
+      });
+    });
+  }
+
+  function openGame(gameId) {
+    clearTimers();
+    const meta = GAMES.find(g => g.id === gameId);
+    if (!meta) return;
+    currentGame = gameId;
+    hubView.style.display = 'none';
+    gameView.classList.add('active');
+    activeGameTitle.textContent = `${meta.icon} ${meta.title}`;
+    activeGameAr.textContent = meta.ar;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (gameId === 'match') startMatchGame();
+    else if (gameId === 'equation') startEquationGame();
+    else if (gameId === 'maze') startMazeGame();
+    else if (gameId === 'escape') startEscapeGame();
+    else if (gameId === 'quick') startQuickGame();
+    else if (gameId === 'build') startBuildGame();
+  }
+
+  function setRoundBadges(progText, score) {
+    roundProgressBadge.textContent = progText;
+    roundScoreBadge.textContent = `Round: ${score} pts`;
+  }
+
+  function renderSummary(gameId, score, maxPts, headline, detail, onRetry) {
+    clearTimers();
+    sfxVictory();
+    markGameCompleted(gameId, score);
+    const pct = Math.round((score / maxPts) * 100);
+    const emoji = pct >= 85 ? '🏆' : pct >= 60 ? '🌟' : '🧪';
+    setRoundBadges('Completed', score);
+
+    gameContainer.innerHTML = `
+      <div class="summary-card">
+        <div class="summary-emoji">${emoji}</div>
+        <h2 style="margin:0; color:var(--navy);">${headline}</h2>
+        <div class="summary-score">${score} <span style="font-size:1rem; color:var(--muted);">/ ${maxPts} pts</span></div>
+        <p class="summary-sub">${detail}</p>
+        <div class="btn-row" style="justify-content:center;">
+          <button class="btn btn-teal" id="retryGameBtn" type="button">🔄 Retry Game</button>
+          <button class="btn btn-primary" id="summaryHubBtn" type="button">Back to All Games</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('retryGameBtn').addEventListener('click', () => {
+      sfxClick();
+      onRetry();
+    });
+    document.getElementById('summaryHubBtn').addEventListener('click', () => {
+      sfxClick();
+      renderHub();
+    });
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  /* =========================================================
+     GAME 1: MATCH & DISCOVER (Drag & Drop + Mobile Tap)
+     ========================================================= */
+  function startMatchGame() {
+    let roundIdx = 0;
+    let score = 0;
+    let selectedTermId = null;
+    let matchedIds = new Set();
+    let shuffledDefs = [];
+    let feedbackHtml = '';
+
+    function loadRound() {
+      matchedIds = new Set();
+      selectedTermId = null;
+      feedbackHtml = '';
+      const r = MATCH_ROUNDS[roundIdx];
+      shuffledDefs = shuffle(r.pairs);
+      render();
+    }
+
+    function attemptMatch(termId, defId) {
+      if (matchedIds.has(termId) || matchedIds.has(defId)) return;
+      const pair = MATCH_ROUNDS[roundIdx].pairs.find(p => p.id === termId);
+      if (termId === defId) {
+        matchedIds.add(termId);
+        score += 10;
+        sfxCorrect();
+        feedbackHtml = `<div class="feedback correct"><div class="feedback-title">✅ Correct Match! (+10 pts)</div><div>${escapeHtml(pair.exp)}</div></div>`;
+      } else {
+        sfxWrong();
+        feedbackHtml = `<div class="feedback wrong"><div class="feedback-title">❌ Not quite — try again!</div><div>Look closely at what <strong>${escapeHtml(pair.term)}</strong> represents in Unit 1.</div></div>`;
+      }
+      selectedTermId = null;
+      render();
+    }
+
+    function render() {
+      const r = MATCH_ROUNDS[roundIdx];
+      const allMatched = matchedIds.size === r.pairs.length;
+      setRoundBadges(`Round ${roundIdx + 1}/${MATCH_ROUNDS.length}`, score);
+
+      gameContainer.innerHTML = `
+        <div class="goal-box"><strong>Goal:</strong> ${escapeHtml(GAMES[0].goal)}<br><span>Drag a card on desktop, or tap a <strong>Term</strong> then tap its matching <strong>Description</strong> on mobile.</span></div>
+        <div style="font-weight:800; color:var(--navy); margin-bottom:12px;">${escapeHtml(r.name)}</div>
+        <div class="match-columns">
+          <div>
+            <div class="match-col-title">Terms / المواد والمصطلحات</div>
+            ${r.pairs.map(p => {
+              const isMatched = matchedIds.has(p.id);
+              const isSel = selectedTermId === p.id;
+              return `
+                <button class="match-item ${isMatched ? 'matched' : ''} ${isSel ? 'selected' : ''}"
+                  type="button" draggable="${!isMatched}" data-term="${p.id}" ${isMatched ? 'disabled' : ''}>
+                  <span>${escapeHtml(p.term)}</span>
+                  <span>${isMatched ? '✓' : '⋮⋮'}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <div>
+            <div class="match-col-title">Evidence / الوصف العلمي</div>
+            ${shuffledDefs.map(d => {
+              const isMatched = matchedIds.has(d.id);
+              return `
+                <button class="match-item target ${isMatched ? 'matched' : ''}"
+                  type="button" data-def="${d.id}" ${isMatched ? 'disabled' : ''}>
+                  <span>${escapeHtml(d.def)}</span>
+                  <span>${isMatched ? '✓' : ''}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+        ${feedbackHtml}
+        <div class="btn-row">
+          ${allMatched ? `<button class="btn btn-teal" id="matchNextBtn" type="button">${roundIdx + 1 < MATCH_ROUNDS.length ? 'Next Round →' : 'View Results 🏆'}</button>` : ''}
+          <button class="btn btn-outline" id="matchRetryBtn" type="button">🔄 Retry Round</button>
+        </div>
+      `;
+
+      // Events: Term click & Drag
+      gameContainer.querySelectorAll('[data-term]').forEach(btn => {
+        const id = btn.getAttribute('data-term');
+        btn.addEventListener('click', () => {
+          if (matchedIds.has(id)) return;
+          sfxClick();
+          selectedTermId = (selectedTermId === id) ? null : id;
+          render();
+        });
+        btn.addEventListener('dragstart', e => {
+          e.dataTransfer.setData('text/plain', id);
+          selectedTermId = id;
+        });
+      });
+
+      // Events: Def click & Drop
+      gameContainer.querySelectorAll('[data-def]').forEach(btn => {
+        const id = btn.getAttribute('data-def');
+        btn.addEventListener('click', () => {
+          if (selectedTermId) attemptMatch(selectedTermId, id);
+        });
+        btn.addEventListener('dragover', e => {
+          e.preventDefault();
+          if (!matchedIds.has(id)) btn.classList.add('drag-over');
+        });
+        btn.addEventListener('dragleave', () => btn.classList.remove('drag-over'));
+        btn.addEventListener('drop', e => {
+          e.preventDefault();
+          btn.classList.remove('drag-over');
+          const draggedId = e.dataTransfer.getData('text/plain') || selectedTermId;
+          if (draggedId) attemptMatch(draggedId, id);
+        });
+      });
+
+      const nextBtn = document.getElementById('matchNextBtn');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          sfxClick();
+          if (roundIdx + 1 < MATCH_ROUNDS.length) {
+            roundIdx++;
+            loadRound();
+          } else {
+            renderSummary('match', score, GAMES[0].maxPts, 'All Concepts Matched!', 'You connected reaction patterns, gas tests, and smoking hazards accurately.', startMatchGame);
+          }
+        });
+      }
+
+      document.getElementById('matchRetryBtn').addEventListener('click', () => {
+        sfxClick();
+        loadRound();
+      });
+    }
+
+    loadRound();
+  }
+
+  /* =========================================================
+     GAME 2: COMPLETE THE EQUATION (8 Equations)
+     ========================================================= */
+  function startEquationGame() {
+    let idx = 0;
+    let score = 0;
+    let userVals = [];
+    let activeSlot = 0;
+    let checked = false;
+    let isCorrect = false;
+
+    function loadEq() {
+      const eq = EQUATIONS[idx];
+      userVals = eq.terms.map(() => '');
+      activeSlot = 0;
+      checked = false;
+      isCorrect = false;
+      render();
+    }
+
+    function render() {
+      const eq = EQUATIONS[idx];
+      setRoundBadges(`Equation ${idx + 1}/${EQUATIONS.length}`, score);
+
+      const parts = [];
+      eq.terms.forEach((term, i) => {
+        let slotCls = 'coeff-slot';
+        if (!checked && activeSlot === i) slotCls += ' active';
+        if (userVals[i]) slotCls += ' filled';
+        if (checked) slotCls += (Number(userVals[i]) === eq.coeffs[i] ? ' correct' : ' wrong');
+
+        parts.push(`<button class="${slotCls}" type="button" data-slot="${i}" ${checked ? 'disabled' : ''}>${userVals[i] || '?'}</button>`);
+        parts.push(`<span>${escapeHtml(term)}</span>`);
+        if (i === eq.arrowAfter) {
+          parts.push(`<span style="color:var(--teal); margin:0 4px;">→</span>`);
+        } else if (i < eq.terms.length - 1) {
+          parts.push(`<span style="color:var(--muted);">+</span>`);
+        }
+      });
+
+      gameContainer.innerHTML = `
+        <div class="goal-box"><strong>Goal:</strong> ${escapeHtml(GAMES[1].goal)}</div>
+        <div class="eq-stage">
+          <div class="eq-type-label">${escapeHtml(eq.label)}</div>
+          <div class="eq-line">${parts.join('')}</div>
+        </div>
+        <div class="coeff-palette">
+          ${[1, 2, 3, 4].map(n => `<button class="num-tile" type="button" data-num="${n}" ${checked ? 'disabled' : ''}>${n}</button>`).join('')}
+        </div>
+        <div class="eq-tip">Tip: Tap a number to fill the glowing box (use <strong>1</strong> when no coefficient is written).</div>
+        ${checked ? `
+          <div class="feedback ${isCorrect ? 'correct' : 'wrong'}">
+            <div class="feedback-title">${isCorrect ? '✅ Balanced! (+15 pts)' : '❌ Not balanced yet'}</div>
+            <div><strong>Atom check:</strong> ${escapeHtml(eq.check)}<br>${escapeHtml(eq.exp)}</div>
+          </div>
+        ` : ''}
+        <div class="btn-row">
+          ${!checked
+            ? `<button class="btn btn-primary" id="checkEqBtn" type="button">Check Equation</button>
+               <button class="btn btn-outline" id="clearEqBtn" type="button">Clear</button>`
+            : `${!isCorrect ? `<button class="btn btn-outline" id="tryEqAgainBtn" type="button">🔄 Try Again</button>` : ''}
+               <button class="btn btn-teal" id="nextEqBtn" type="button">${idx + 1 < EQUATIONS.length ? 'Next Equation →' : 'View Results 🏆'}</button>`
+          }
+        </div>
+      `;
+
+      gameContainer.querySelectorAll('[data-slot]').forEach(b => {
+        b.addEventListener('click', () => {
+          sfxClick();
+          activeSlot = Number(b.getAttribute('data-slot'));
+          render();
+        });
+      });
+
+      gameContainer.querySelectorAll('[data-num]').forEach(b => {
+        b.addEventListener('click', () => {
+          sfxClick();
+          userVals[activeSlot] = b.getAttribute('data-num');
+          if (activeSlot < eq.terms.length - 1) activeSlot++;
+          render();
+        });
+      });
+
+      const checkBtn = document.getElementById('checkEqBtn');
+      if (checkBtn) {
+        checkBtn.addEventListener('click', () => {
+          if (userVals.some(v => !v)) {
+            sfxWrong();
+            const tip = gameContainer.querySelector('.eq-tip');
+            tip.innerHTML = '<strong style="color:var(--red);">Please fill every box before checking (use 1 if unchanged).</strong>';
+            return;
+          }
+          checked = true;
+          isCorrect = eq.coeffs.every((c, i) => Number(userVals[i]) === c);
+          if (isCorrect) {
+            score += 15;
+            sfxCorrect();
+          } else {
+            sfxWrong();
+          }
+          render();
+        });
+      }
+
+      const clearBtn = document.getElementById('clearEqBtn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          sfxClick();
+          loadEq();
+        });
+      }
+
+      const tryAgainBtn = document.getElementById('tryEqAgainBtn');
+      if (tryAgainBtn) {
+        tryAgainBtn.addEventListener('click', () => {
+          sfxClick();
+          loadEq();
+        });
+      }
+
+      const nextBtn = document.getElementById('nextEqBtn');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          sfxClick();
+          if (idx + 1 < EQUATIONS.length) {
+            idx++;
+            loadEq();
+          } else {
+            renderSummary('equation', score, GAMES[1].maxPts, 'Equations Mastered!', 'You balanced Unit 1 reactions using coefficients — never subscripts.', startEquationGame);
+          }
+        });
+      }
+    }
+
+    loadEq();
+  }
+
+  /* =========================================================
+     GAME 3: SCIENCE MAZE (6 Connected Stations)
+     ========================================================= */
+  function startMazeGame() {
+    let station = 0;
+    let score = 0;
+    let chosen = null;
+    let cleared = false;
+    let attemptsOnStation = 0;
+
+    function render() {
+      const s = MAZE_STATIONS[station];
+      setRoundBadges(`Station ${station + 1}/${MAZE_STATIONS.length}`, score);
+
+      const mapHtml = MAZE_STATIONS.map((st, i) => {
+        const cls = i < station ? 'cleared' : (i === station ? 'current' : '');
+        const conn = i < MAZE_STATIONS.length - 1
+          ? `<div class="maze-connector ${i < station ? 'done' : ''}"></div>`
+          : '';
+        return `
+          <div class="maze-node ${cls}">
+            <div class="maze-circle">${i < station ? '✓' : (i + 1)}</div>
+            <div class="maze-label">${escapeHtml(st.name)}</div>
+          </div>${conn}
+        `;
+      }).join('');
+
+      const letters = ['A', 'B', 'C', 'D'];
+      gameContainer.innerHTML = `
+        <div class="goal-box"><strong>Goal:</strong> ${escapeHtml(GAMES[2].goal)}</div>
+        <div class="maze-map">${mapHtml}</div>
+        <div style="font-size:0.78rem; font-weight:800; color:var(--purple); text-transform:uppercase; margin-bottom:4px;">Station ${station + 1}: ${escapeHtml(s.name)}</div>
+        <p class="q-prompt">${escapeHtml(s.q)}</p>
+        <div class="options-list">
+          ${s.options.map((opt, i) => {
+            let cls = 'option-btn';
+            if (chosen !== null) {
+              if (i === s.correct && cleared) cls += ' correct';
+              else if (i === chosen && i !== s.correct) cls += ' wrong';
+            }
+            return `
+              <button class="${cls}" type="button" data-opt="${i}" ${cleared ? 'disabled' : ''}>
+                <span class="option-key">${letters[i]}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        ${chosen !== null ? `
+          <div class="feedback ${cleared ? 'correct' : 'wrong'}">
+            <div class="feedback-title">${cleared ? '✅ Path Unlocked!' : '❌ Gate Locked — Try Another Answer'}</div>
+            <div>${escapeHtml(s.exp)}</div>
+          </div>
+        ` : ''}
+        <div class="btn-row">
+          ${cleared ? `<button class="btn btn-teal" id="mazeNextBtn" type="button">${station + 1 < MAZE_STATIONS.length ? 'Move to Next Station →' : 'Exit Maze 🏆'}</button>` : ''}
+          <button class="btn btn-outline" id="mazeRestartBtn" type="button">🔄 Restart Maze</button>
+        </div>
+      `;
+
+      gameContainer.querySelectorAll('[data-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (cleared) return;
+          const idx = Number(btn.getAttribute('data-opt'));
+          chosen = idx;
+          attemptsOnStation++;
+          if (idx === s.correct) {
+            cleared = true;
+            score += (attemptsOnStation === 1 ? 15 : 8);
+            sfxCorrect();
+          } else {
+            sfxWrong();
+          }
+          render();
+        });
+      });
+
+      const nextBtn = document.getElementById('mazeNextBtn');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          sfxClick();
+          if (station + 1 < MAZE_STATIONS.length) {
+            station++;
+            chosen = null;
+            cleared = false;
+            attemptsOnStation = 0;
+            render();
+          } else {
+            renderSummary('maze', score, GAMES[2].maxPts, 'Maze Escaped!', 'You navigated all 6 Unit 1 science stations successfully.', startMazeGame);
+          }
+        });
+      }
+
+      document.getElementById('mazeRestartBtn').addEventListener('click', () => {
+        sfxClick();
+        startMazeGame();
+      });
+    }
+
+    render();
+  }
+
+  /* =========================================================
+     GAME 4: LAB ESCAPE (4 Code Locks)
+     ========================================================= */
+  function startEscapeGame() {
+    let lockIdx = 0;
+    let score = 0;
+    let dialIndices = [];
+    let unlocked = false;
+    let feedbackHtml = '';
+
+    function loadLock() {
+      const l = ESCAPE_LOCKS[lockIdx];
+      dialIndices = l.dials.map(d => d.init);
+      unlocked = false;
+      feedbackHtml = '';
+      render();
+    }
+
+    function render() {
+      const l = ESCAPE_LOCKS[lockIdx];
+      setRoundBadges(`Lock ${lockIdx + 1}/${ESCAPE_LOCKS.length}`, score);
+
+      gameContainer.innerHTML = `
+        <div class="goal-box"><strong>Goal:</strong> ${escapeHtml(GAMES[3].goal)}</div>
+        <div class="lock-progress">
+          ${ESCAPE_LOCKS.map((_, i) => {
+            const cls = i < lockIdx || (i === lockIdx && unlocked) ? 'unlocked' : (i === lockIdx ? 'active' : '');
+            return `<div class="lock-pill ${cls}">${i < lockIdx || (i === lockIdx && unlocked) ? '🔓' : '🔒'} Lock ${i + 1}</div>`;
+          }).join('')}
+        </div>
+
+        <div class="vault-box">
+          <div class="vault-icon">${unlocked ? '🔓' : '🔒'}</div>
+          <h3 style="margin:0;">${escapeHtml(l.title)}</h3>
+          <p class="vault-clue">${escapeHtml(l.clue).replace(/\n/g, '<br>')}</p>
+          <div class="dials-row">
+            ${l.dials.map((d, i) => `
+              <div class="dial">
+                <span class="dial-label">${escapeHtml(d.label)}</span>
+                <button class="dial-btn" type="button" data-dial-up="${i}" ${unlocked ? 'disabled' : ''}>▲</button>
+                <div class="dial-val">${escapeHtml(d.options[dialIndices[i]])}</div>
+                <button class="dial-btn" type="button" data-dial-down="${i}" ${unlocked ? 'disabled' : ''}>▼</button>
+              </div>
+            `).join('')}
+          </div>
+          ${!unlocked
+            ? `<button class="btn btn-teal" id="unlockBtn" type="button">Unlock Code 🔑</button>`
+            : `<button class="btn btn-teal" id="nextLockBtn" type="button">${lockIdx + 1 < ESCAPE_LOCKS.length ? 'Next Lock →' : 'Escape the Lab 🏆'}</button>`
+          }
+        </div>
+        ${feedbackHtml}
+        <div class="btn-row">
+          <button class="btn btn-outline" id="escapeResetBtn" type="button">🔄 Restart Lab Escape</button>
+        </div>
+      `;
+
+      gameContainer.querySelectorAll('[data-dial-up]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          const i = Number(btn.getAttribute('data-dial-up'));
+          const len = l.dials[i].options.length;
+          dialIndices[i] = (dialIndices[i] + 1) % len;
+          render();
+        });
+      });
+
+      gameContainer.querySelectorAll('[data-dial-down]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfxClick();
+          const i = Number(btn.getAttribute('data-dial-down'));
+          const len = l.dials[i].options.length;
+          dialIndices[i] = (dialIndices[i] - 1 + len) % len;
+          render();
+        });
+      });
+
+      const unlockBtn = document.getElementById('unlockBtn');
+      if (unlockBtn) {
+        unlockBtn.addEventListener('click', () => {
+          const picked = l.dials.map((d, i) => d.options[dialIndices[i]]);
+          const ok = l.answer.every((ans, i) => picked[i] === ans);
+          if (ok) {
+            unlocked = true;
+            score += 25;
+            sfxCorrect();
+            feedbackHtml = `<div class="feedback correct"><div class="feedback-title">✅ Lock Opened! (+25 pts)</div><div>${escapeHtml(l.exp)}</div></div>`;
+          } else {
+            sfxWrong();
+            feedbackHtml = `<div class="feedback wrong"><div class="feedback-title">❌ Wrong combination!</div><div>Check the clue carefully and adjust the dials to crack the code.</div></div>`;
+          }
+          render();
+        });
+      }
+
+      const nextLockBtn = document.getElementById('nextLockBtn');
+      if (nextLockBtn) {
+        nextLockBtn.addEventListener('click', () => {
+          sfxClick();
+          if (lockIdx + 1 < ESCAPE_LOCKS.length) {
+            lockIdx++;
+            loadLock();
+          } else {
+            renderSummary('escape', score, GAMES[3].maxPts, 'You Escaped the Lab!', 'All 4 chemistry vault locks are wide open!', startEscapeGame);
+          }
+        });
+      }
+
+      document.getElementById('escapeResetBtn').addEventListener('click', () => {
+        sfxClick();
+        startEscapeGame();
+      });
+    }
+
+    loadLock();
+  }
+
+  /* =========================================================
+     GAME 5: QUICK CHALLENGE (10 Timed Questions)
+     ========================================================= */
+  function startQuickGame() {
+    let idx = 0;
+    let score = 0;
+    let timeLeft = 15;
+    let answered = false;
+    let chosen = null;
+    const TIME_LIMIT = 15;
+
+    function startTimer() {
+      clearTimers();
+      timeLeft = TIME_LIMIT;
+      quickTimer = setInterval(() => {
+        if (answered) {
+          clearTimers();
+          return;
+        }
+        timeLeft--;
+        updateTimerUI();
+        if (timeLeft <= 0) {
+          clearTimers();
+          answered = true;
+          chosen = -1; // Timeout
+          sfxWrong();
+          render();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const fill = document.getElementById('quickTimerFill');
+      const txt = document.getElementById('quickTimerTxt');
+      if (!fill || !txt) return;
+      const pct = Math.max(0, (timeLeft / TIME_LIMIT) * 100);
+      fill.style.width = `${pct}%`;
+      fill.className = 'timer-fill' + (timeLeft <= 5 ? ' danger' : timeLeft <= 9 ? ' warn' : '');
+      txt.textContent = `${timeLeft}s`;
+    }
+
+    function render() {
+      const q = QUICK_QUESTIONS[idx];
+      const letters = ['A', 'B', 'C', 'D'];
+      setRoundBadges(`Q ${idx + 1}/${QUICK_QUESTIONS.length}`, score);
+      const isRight = answered && chosen === q.correct;
+
+      gameContainer.innerHTML = `
+        <div class="goal-box"><strong>Goal:</strong> ${escapeHtml(GAMES[4].goal)}</div>
+        <div class="timer-wrap">
+          <div class="timer-top">
+            <span>⏱️ Time Remaining</span>
+            <span id="quickTimerTxt">${timeLeft}s</span>
+          </div>
+          <div class="timer-bar"><div class="timer-fill ${timeLeft <= 5 ? 'danger' : timeLeft <= 9 ? 'warn' : ''}" id="quickTimerFill" style="width:${(timeLeft / TIME_LIMIT) * 100}%"></div></div>
+        </div>
+        <p class="q-prompt">${idx + 1}. ${escapeHtml(q.q)}</p>
+        <div class="options-list">
+          ${q.options.map((opt, i) => {
+            let cls = 'option-btn';
+            if (answered) {
+              if (i === q.correct) cls += ' correct';
+              else if (i === chosen) cls += ' wrong';
+            }
+            return `
+              <button class="${cls}" type="button" data-qopt="${i}" ${answered ? 'disabled' : ''}>
+                <span class="option-key">${letters[i]}</span>
+                <span>${escapeHtml(opt)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        ${answered ? `
+          <div class="feedback ${isRight ? 'correct' : 'wrong'}">
+            <div class="feedback-title">${isRight ? `✅ Correct! (+10 base + ${Math.min(5, Math.ceil(timeLeft / 3))} speed bonus)` : (chosen === -1 ? '⏰ Time’s Up!' : '❌ Incorrect')}</div>
+            <div>${escapeHtml(q.exp)}</div>
+          </div>
+        ` : ''}
+        <div class="btn-row">
+          ${answered ? `<button class="btn btn-teal" id="quickNextBtn" type="button">${idx + 1 < QUICK_QUESTIONS.length ? 'Next Question →' : 'See Final Score 🏆'}</button>` : ''}
+          <button class="btn btn-outline" id="quickRetryBtn" type="button">🔄 Restart Quiz</button>
+        </div>
+      `;
+
+      gameContainer.querySelectorAll('[data-qopt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (answered) return;
+          clearTimers();
+          answered = true;
+          chosen = Number(btn.getAttribute('data-qopt'));
+          if (chosen === q.correct) {
+            const bonus = Math.min(5, Math.ceil(timeLeft / 3));
+            score += 10 + bonus;
+            sfxCorrect();
+          } else {
+            sfxWrong();
+          }
+          render();
+        });
+      });
+
+      const nextBtn = document.getElementById('quickNextBtn');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          sfxClick();
+          if (idx + 1 < QUICK_QUESTIONS.length) {
+            idx++;
+            answered = false;
+            chosen = null;
+            startTimer();
+            render();
+          } else {
+            renderSummary('quick', score, GAMES[4].maxPts, 'Challenge Complete!', 'Great speed and accuracy across all 10 Unit 1 practice questions.', startQuickGame);
+          }
+        });
+      }
+
+      document.getElementById('quickRetryBtn').addEventListener('click', () => {
+        sfxClick();
+        startQuickGame();
+      });
+    }
+
+    startTimer();
+    render();
+  }
+
+  /* =========================================================
+     GAME 6: BUILD A REACTION (Arrange Reactants & Products)
+     ========================================================= */
+  function startBuildGame() {
+    let idx = 0;
+    let score = 0;
+    let activeZone = 'reactants'; // 'reactants' or 'products'
+    let placedR = [];
+    let placedP = [];
+    let bank = [];
+    let checked = false;
+    let isCorrect = false;
+
+    function loadReaction() {
+      const r = BUILD_REACTIONS[idx];
+      placedR = [];
+      placedP = [];
+      activeZone = 'reactants';
+      checked = false;
+      isCorrect = false;
+      bank = shuffle([...r.reactants, ...r.products, ...r.distractors]);
+      render();
+    }
+
+    function arraysMatchSet(a, b) {
+      if (a.length !== b.length) return false;
+      const sa = a.slice().sort();
+      const sb = b.slice().sort();
+      return sa.every((v, i) => v === sb[i]);
+    }
+
+    function render() {
+      const r = BUILD_REACTIONS[idx];
+      setRoundBadges(`Reaction ${idx + 1}/${BUILD_REACTIONS.length}`, score);
+
+      gameContainer.innerHTML = `
+        <div class="goal-box"><strong>Goal:</strong> ${escapeHtml(GAMES[5].goal)}<br>Tap a side below to select it, then tap chemical chips from the bank to place them. Tap a placed chip to return it.</div>
+        <div style="font-weight:800; color:var(--navy); font-size:1rem;">${escapeHtml(r.title)}</div>
+        <div style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">${escapeHtml(r.hint)}</div>
+
+        <div class="build-zones">
+          <div class="zone-box ${activeZone === 'reactants' ? 'active-zone' : ''}" id="zoneReactants">
+            <div class="zone-title">
+              <span>Reactants (المتفاعلات)</span>
+              <span>${activeZone === 'reactants' ? '● Active' : 'Tap'}</span>
+            </div>
+            <div class="zone-chips">
+              ${placedR.map(c => `<button class="chem-chip placed" type="button" data-remove-r="${escapeHtml(c)}" ${checked ? 'disabled' : ''}>${escapeHtml(c)} ✕</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="build-arrow" aria-hidden="true">→</div>
+
+          <div class="zone-box ${activeZone === 'products' ? 'active-zone' : ''}" id="zoneProducts">
+            <div class="zone-title">
+              <span>Products (النواتج)</span>
+              <span>${activeZone === 'products' ? '● Active' : 'Tap'}</span>
+            </div>
+            <div class="zone-chips">
+              ${placedP.map(c => `<button class="chem-chip placed" type="button" data-remove-p="${escapeHtml(c)}" ${checked ? 'disabled' : ''}>${escapeHtml(c)} ✕</button>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size:0.78rem; font-weight:800; color:var(--muted); margin-bottom:6px; text-align:center;">Chemical Bank (Tap to add to ${activeZone === 'reactants' ? 'Reactants' : 'Products'})</div>
+        <div class="chip-bank">
+          ${bank.length ? bank.map(c => `<button class="chem-chip" type="button" data-add="${escapeHtml(c)}" ${checked ? 'disabled' : ''}>${escapeHtml(c)}</button>`).join('') : '<span style="font-size:0.84rem; color:var(--muted);">All chips placed!</span>'}
+        </div>
+
+        ${checked ? `
+          <div class="feedback ${isCorrect ? 'correct' : 'wrong'}">
+            <div class="feedback-title">${isCorrect ? '✅ Reaction Built! (+20 pts)' : '❌ Check your reactants & products'}</div>
+            <div>${escapeHtml(r.exp)}</div>
+          </div>
+        ` : ''}
+
+        <div class="btn-row">
+          ${!checked
+            ? `<button class="btn btn-primary" id="runReactionBtn" type="button">Run Reaction ⚡</button>
+               <button class="btn btn-outline" id="clearBuildBtn" type="button">Reset Chips</button>`
+            : `${!isCorrect ? `<button class="btn btn-outline" id="tryBuildAgainBtn" type="button">🔄 Try Again</button>` : ''}
+               <button class="btn btn-teal" id="nextBuildBtn" type="button">${idx + 1 < BUILD_REACTIONS.length ? 'Next Reaction →' : 'Finish Game 🏆'}</button>`
+          }
+        </div>
+      `;
+
+      document.getElementById('zoneReactants').addEventListener('click', () => {
+        if (checked) return;
+        sfxClick();
+        activeZone = 'reactants';
+        render();
+      });
+
+      document.getElementById('zoneProducts').addEventListener('click', () => {
+        if (checked) return;
+        sfxClick();
+        activeZone = 'products';
+        render();
+      });
+
+      gameContainer.querySelectorAll('[data-add]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-add');
+          sfxClick();
+          bank = bank.filter(c => c !== val);
+          if (activeZone === 'reactants') placedR.push(val);
+          else placedP.push(val);
+          render();
+        });
+      });
+
+      gameContainer.querySelectorAll('[data-remove-r]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const val = btn.getAttribute('data-remove-r');
+          sfxClick();
+          placedR = placedR.filter(c => c !== val);
+          bank.push(val);
+          render();
+        });
+      });
+
+      gameContainer.querySelectorAll('[data-remove-p]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const val = btn.getAttribute('data-remove-p');
+          sfxClick();
+          placedP = placedP.filter(c => c !== val);
+          bank.push(val);
+          render();
+        });
+      });
+
+      const runBtn = document.getElementById('runReactionBtn');
+      if (runBtn) {
+        runBtn.addEventListener('click', () => {
+          checked = true;
+          isCorrect = arraysMatchSet(placedR, r.reactants) && arraysMatchSet(placedP, r.products);
+          if (isCorrect) {
+            score += 20;
+            sfxCorrect();
+          } else {
+            sfxWrong();
+          }
+          render();
+        });
+      }
+
+      const clearBtn = document.getElementById('clearBuildBtn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          sfxClick();
+          loadReaction();
+        });
+      }
+
+      const tryBtn = document.getElementById('tryBuildAgainBtn');
+      if (tryBtn) {
+        tryBtn.addEventListener('click', () => {
+          sfxClick();
+          loadReaction();
+        });
+      }
+
+      const nextBtn = document.getElementById('nextBuildBtn');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          sfxClick();
+          if (idx + 1 < BUILD_REACTIONS.length) {
+            idx++;
+            loadReaction();
+          } else {
+            renderSummary('build', score, GAMES[5].maxPts, 'Reactions Complete!', 'You correctly separated reactants and products across all 5 reactions.', startBuildGame);
+          }
+        });
+      }
+    }
+
+    loadReaction();
+  }
+
+  /* =========================================================
+     GLOBAL CONTROLS & INIT
+     ========================================================= */
+  document.getElementById('homeBtn').addEventListener('click', () => { sfxClick(); renderHub(); });
+  document.getElementById('backToHubBtn').addEventListener('click', () => { sfxClick(); renderHub(); });
+
+  document.getElementById('resetAllBtn').addEventListener('click', () => {
+    sfxClick();
+    state.completed = {};
+    state.totalScore = 0;
+    saveState();
+    renderHub();
+  });
+
+  document.getElementById('muteBtn').addEventListener('click', () => {
+    muted = !muted;
+    const icon = document.getElementById('muteIcon');
+    if (muted) {
+      icon.innerHTML = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>`;
+    } else {
+      icon.innerHTML = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>`;
+      sfxClick();
+    }
+  });
+
+  const pipelineModal = document.getElementById('pipelineModal');
+  document.getElementById('pipelineBtn').addEventListener('click', () => {
+    sfxClick();
+    pipelineModal.classList.add('open');
+  });
+  document.getElementById('closePipelineBtn').addEventListener('click', () => {
+    sfxClick();
+    pipelineModal.classList.remove('open');
+  });
+  pipelineModal.addEventListener('click', e => {
+    if (e.target === pipelineModal) pipelineModal.classList.remove('open');
+  });
+
+  loadState();
+  renderHub();
+})();
+</script>
+</body>
+</html>
